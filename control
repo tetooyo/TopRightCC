@@ -1,0 +1,9 @@
+Package: com.tetooyo.toprightcc
+Name: TopRightCC
+Version: 0.1
+Architecture: iphoneos-arm
+Description: Opens Control Center from top-right corner on iPad (iOS 9)
+Maintainer: tetooyo
+Author: tetooyo
+Section: Tweaks
+Depends: mobilesubstrate
