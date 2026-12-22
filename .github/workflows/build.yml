@@ -1,0 +1,33 @@
+name: Build TopRightCC
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        env:
+          THEOS: /home/runner/theos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bash curl sudo dpkg make perl git fakeroot xz-utils
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
+          echo "THEOS=/home/runner/theos" >> $GITHUB_ENV
+
+      - name: Build .deb package
+        run: |
+          make package FINALPACKAGE=1
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TopRightCC-deb
+          path: packages/*.deb
