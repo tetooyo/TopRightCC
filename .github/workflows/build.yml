@@ -38,6 +38,7 @@ jobs:
 
       - name: Build .deb package
         run: |
+          sed -i 's/, arm64e//g' "$THEOS/vendor/lib/CydiaSubstrate.framework/CydiaSubstrate.tbd"
           make package FINALPACKAGE=1
 
       - name: Upload .deb artifact
