@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout code
@@ -16,7 +16,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fakeroot git perl build-essential unzip curl
+          sudo apt-get install -y fakeroot git perl build-essential unzip curl libtinfo5
 
       - name: Install Theos, toolchain and SDKs
         run: |
