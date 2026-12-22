@@ -13,8 +13,28 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Theos
-        uses: beerpiss/theos-action@v1
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot git perl build-essential unzip curl
+
+      - name: Install Theos, toolchain and SDKs
+        run: |
+          THEOS="$HOME/theos"
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+
+          curl -fSL "https://kabiroberai.com/toolchain/download.php?toolchain=ios-linux" -o toolchain.tar.gz
+          mkdir -p "$THEOS/toolchain"
+          tar xzf toolchain.tar.gz -C "$THEOS/toolchain"
+          rm toolchain.tar.gz
+
+          curl -fSL "https://github.com/theos/sdks/archive/master.zip" -o sdks.zip
+          TMP=$(mktemp -d)
+          unzip -q sdks.zip -d "$TMP"
+          mkdir -p "$THEOS/sdks"
+          mv "$TMP"/sdks-master/*.sdk "$THEOS/sdks"
+          rm -rf sdks.zip "$TMP"
 
       - name: Build .deb package
         run: |
